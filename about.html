@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>About | Student Performance Analytics Portal</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/images/logo.jpg" alt="Student Performance Portal Logo" width="45" height="45">
+                </a>
+                <span class="brand-name">EduTrack</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="about.html"><i class="fa-solid fa-circle-info"></i> About</a></li>
+                <li><a href="dashboard.html" id="dashboardNavLink"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="report.html"><i class="fa-solid fa-file-lines"></i> Report</a></li>
+                <li><a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+                <li class="guest-only"><a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
+                <li class="guest-only"><a href="register.html"><i class="fa-solid fa-user-plus"></i> Register</a></li>
+                <li class="auth-only"><a href="profile.html"><i class="fa-solid fa-id-badge"></i> Profile</a></li>
+                <li class="auth-only role-admin"><a href="admin-dashboard.html"><i class="fa-solid fa-users-gear"></i> Manage Users</a></li>
+                <li class="auth-only role-teacher"><a href="teacher-dashboard.html"><i class="fa-solid fa-chalkboard-user"></i> My Classes</a></li>
+                <li class="auth-only"><a href="#" id="logoutLink"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <div class="notification-wrapper">
+                    <button type="button" class="icon-btn" id="notificationBtn" aria-label="View notifications" aria-expanded="false" aria-haspopup="true">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="notif-badge" id="notifBadge">0</span>
+                    </button>
+                    <div class="notification-panel" id="notificationPanel" role="menu" aria-label="Notifications">
+                        <div class="notification-header">
+                            <h4>Notifications</h4>
+                            <button type="button" id="markAllReadBtn">Mark all read</button>
+                        </div>
+                        <ul id="notificationList"></ul>
+                    </div>
+                </div>
+
+                <button type="button" class="icon-btn" id="darkModeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <button type="button" class="menu-icon" id="menuIcon" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="fade-in-page" id="main-content">
+
+        <!-- ABOUT HERO SECTION -->
+        <section class="about-hero">
+            <div class="about-main-container">
+
+                <!-- LEFT CONTENT -->
+                <div class="about-content">
+                    <h1>About Student Performance Analytics Portal</h1>
+                    <br><br>
+                    <a href="dashboard.html">
+                        <button>Explore Dashboard</button>
+                    </a>
+                </div>
+
+                <!-- RIGHT CARD -->
+                <div class="analytics-card">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <h3>Smart Analytics</h3>
+                    <p>Turning student data into useful insights.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FEATURES SECTION -->
+        <section class="about-features">
+            <h2>Why Choose Our Portal?</h2>
+
+            <div class="feature-container">
+
+                <div class="about-card">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <h3>Student Tracking</h3>
+                    <p>Monitor academic progress and student records easily.</p>
+                </div>
+
+                <div class="about-card">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <h3>Performance Analysis</h3>
+                    <p>Analyze grades, attendance, and academic trends.</p>
+                </div>
+
+                <div class="about-card">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <h3>Detailed Reports</h3>
+                    <p>Generate organized performance reports.</p>
+                </div>
+
+                <div class="about-card">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Secure Data</h3>
+                    <p>Keep student information protected.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- STATISTICS SECTION -->
+        <section class="about-statistics">
+            <div>
+                <h2>1200+</h2>
+                <p>Students</p>
+            </div>
+            <div>
+                <h2>5000+</h2>
+                <p>Reports</p>
+            </div>
+            <div>
+                <h2>95%</h2>
+                <p>Accuracy</p>
+            </div>
+            <div>
+                <h2>24/7</h2>
+                <p>Access</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3>EduTrack</h3>
+                <p>Student Performance Analytics Portal</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p>Email: info@edutrack.com</p>
+                <p>Phone: +92 300 0000000</p>
+            </div>
+        </div>
+        <div class="copyright">© 2026 EduTrack. All Rights Reserved.</div>
+    </footer>
+
+    <script src="assets/js/script.js" defer></script>
+</body>
+</html>

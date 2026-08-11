@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>My Profile | Student Performance Analytics Portal</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <a href="#profileContainer" class="skip-link">Skip to main content</a>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/images/logo.jpg" alt="Student Performance Portal Logo" width="45" height="45">
+                </a>
+                <span class="brand-name">EduTrack</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="about.html"><i class="fa-solid fa-circle-info"></i> About</a></li>
+                <li><a href="dashboard.html" id="dashboardNavLink"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="report.html"><i class="fa-solid fa-file-lines"></i> Report</a></li>
+                <li><a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+                <li class="guest-only"><a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
+                <li class="guest-only"><a href="register.html"><i class="fa-solid fa-user-plus"></i> Register</a></li>
+                <li class="auth-only"><a href="profile.html"><i class="fa-solid fa-id-badge"></i> Profile</a></li>
+                <li class="auth-only role-admin"><a href="admin-dashboard.html"><i class="fa-solid fa-users-gear"></i> Manage Users</a></li>
+                <li class="auth-only role-teacher"><a href="teacher-dashboard.html"><i class="fa-solid fa-chalkboard-user"></i> My Classes</a></li>
+                <li class="auth-only"><a href="#" id="logoutLink"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <div class="notification-wrapper">
+                    <button type="button" class="icon-btn" id="notificationBtn" aria-label="View notifications" aria-expanded="false" aria-haspopup="true">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="notif-badge" id="notifBadge">0</span>
+                    </button>
+                    <div class="notification-panel" id="notificationPanel" role="menu" aria-label="Notifications">
+                        <div class="notification-header">
+                            <h4>Notifications</h4>
+                            <button type="button" id="markAllReadBtn">Mark all read</button>
+                        </div>
+                        <ul id="notificationList"></ul>
+                    </div>
+                </div>
+
+                <button type="button" class="icon-btn" id="darkModeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <button type="button" class="menu-icon" id="menuIcon" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="profile-page fade-in-page" id="profileContainer">
+
+        <!-- Profile card is populated dynamically via script.js based on the logged-in user -->
+        <section class="profile-card">
+            <div class="profile-avatar" id="profileInitial">?</div>
+            <h2 id="profileName">Loading...</h2>
+            <p class="profile-department" id="profileDepartment"></p>
+            <span class="role-badge" id="profileRoleBadge">Student</span>
+
+            <div class="profile-details">
+                <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+                <p><strong>Current GPA:</strong> <span id="profileGpa"></span></p>
+                <p><strong>Performance:</strong> <span id="profilePerformance"></span></p>
+            </div>
+
+            <button type="button" id="editProfileBtn" class="profile-edit-btn">
+                <i class="fa-solid fa-pen"></i> Edit Profile
+            </button>
+
+            <div class="profile-quick-actions">
+                <a href="report.html"><i class="fa-solid fa-file-lines"></i> View Full Report</a>
+                <a href="#" id="profileDashboardLink"><i class="fa-solid fa-chart-line"></i> Go to Dashboard</a>
+            </div>
+
+            <form id="profileEditForm" class="profile-edit-form" novalidate>
+                <label for="editName">Full Name</label>
+                <input type="text" id="editName">
+
+                <label for="editDepartment">Department</label>
+                <select id="editDepartment">
+                    <option>Computer Science</option>
+                    <option>Software Engineering</option>
+                    <option>Information Technology</option>
+                    <option>Data Science</option>
+                </select>
+
+                <div class="profile-edit-actions">
+                    <button type="submit">Save Changes</button>
+                    <button type="button" id="cancelEditBtn" class="btn-secondary">Cancel</button>
+                </div>
+                <p id="profileEditMsg" class="success-text"></p>
+            </form>
+        </section>
+
+        <section class="profile-performance">
+            <h3>Performance Snapshot</h3>
+            <div class="performance-cards-grid">
+                <div class="student-performance-card">
+                    <h4>Overall Status</h4>
+                    <p class="student-dept">Based on your department average</p>
+                    <span class="gpa-badge" id="profileBadge">-</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3>EduTrack</h3>
+                <p>Student Performance Analytics Portal</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p>Email: info@edutrack.com</p>
+                <p>Phone: +92 300 0000000</p>
+            </div>
+        </div>
+        <div class="copyright">© 2026 EduTrack. All Rights Reserved.</div>
+    </footer>
+
+    <script src="assets/js/script.js" defer></script>
+</body>
+</html>

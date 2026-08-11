@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Register | Student Performance Analytics Portal</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/images/logo.jpg" alt="Student Performance Portal Logo" width="45" height="45">
+                </a>
+                <span class="brand-name">EduTrack</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="about.html"><i class="fa-solid fa-circle-info"></i> About</a></li>
+                <li><a href="dashboard.html" id="dashboardNavLink"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="report.html"><i class="fa-solid fa-file-lines"></i> Report</a></li>
+                <li><a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+                <li class="guest-only"><a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
+                <li class="guest-only"><a href="register.html"><i class="fa-solid fa-user-plus"></i> Register</a></li>
+                <li class="auth-only"><a href="profile.html"><i class="fa-solid fa-id-badge"></i> Profile</a></li>
+                <li class="auth-only role-admin"><a href="admin-dashboard.html"><i class="fa-solid fa-users-gear"></i> Manage Users</a></li>
+                <li class="auth-only role-teacher"><a href="teacher-dashboard.html"><i class="fa-solid fa-chalkboard-user"></i> My Classes</a></li>
+                <li class="auth-only"><a href="#" id="logoutLink"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <div class="notification-wrapper">
+                    <button type="button" class="icon-btn" id="notificationBtn" aria-label="View notifications" aria-expanded="false" aria-haspopup="true">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="notif-badge" id="notifBadge">0</span>
+                    </button>
+                    <div class="notification-panel" id="notificationPanel" role="menu" aria-label="Notifications">
+                        <div class="notification-header">
+                            <h4>Notifications</h4>
+                            <button type="button" id="markAllReadBtn">Mark all read</button>
+                        </div>
+                        <ul id="notificationList"></ul>
+                    </div>
+                </div>
+
+                <button type="button" class="icon-btn" id="darkModeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <button type="button" class="menu-icon" id="menuIcon" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="auth-page fade-in-page" id="main-content">
+        <div class="auth-box">
+            <h1>Create Account</h1>
+            <p class="subtitle">Register to get started with EduTrack</p>
+
+            <form id="registerForm" novalidate>
+
+                <label for="regName">Full Name</label>
+                <input type="text" id="regName" placeholder="Enter your full name">
+                <span class="error-text" id="regNameError"></span>
+
+                <label for="regEmail">Email</label>
+                <input type="email" id="regEmail" placeholder="Enter your email">
+                <span class="error-text" id="regEmailError"></span>
+
+                <label for="regDepartment">Department</label>
+                <select id="regDepartment">
+                    <option>Computer Science</option>
+                    <option>Software Engineering</option>
+                    <option>Information Technology</option>
+                    <option>Data Science</option>
+                </select>
+
+                <label for="regRole">Role</label>
+                <select id="regRole">
+                    <option value="Student">Student</option>
+                    <option value="Teacher">Teacher</option>
+                    <option value="Administrator">Administrator</option>
+                </select>
+
+                <label for="regPassword">Password</label>
+                <input type="password" id="regPassword" placeholder="Create a password">
+                <span class="error-text" id="regPasswordError"></span>
+
+                <label for="regConfirmPassword">Confirm Password</label>
+                <input type="password" id="regConfirmPassword" placeholder="Re-enter your password">
+                <span class="error-text" id="regConfirmPasswordError"></span>
+
+                <button type="submit" id="registerSubmitBtn">Register</button>
+                <p id="registerSuccessMsg" class="success-text"></p>
+
+            </form>
+
+            <p class="form-footer-link">
+                Already have an account? <a href="login.html">Login here</a>
+            </p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3>EduTrack</h3>
+                <p>Student Performance Analytics Portal</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p>Email: info@edutrack.com</p>
+                <p>Phone: +92 300 0000000</p>
+            </div>
+        </div>
+        <div class="copyright">© 2026 EduTrack. All Rights Reserved.</div>
+    </footer>
+
+    <script src="assets/js/script.js" defer></script>
+</body>
+</html>

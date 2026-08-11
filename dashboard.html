@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Dashboard | Student Performance Analytics Portal</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/images/logo.jpg" alt="Student Performance Portal Logo" width="45" height="45">
+                </a>
+                <span class="brand-name">EduTrack</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="about.html"><i class="fa-solid fa-circle-info"></i> About</a></li>
+                <li><a href="dashboard.html" id="dashboardNavLink"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="report.html"><i class="fa-solid fa-file-lines"></i> Report</a></li>
+                <li><a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+                <li class="guest-only"><a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
+                <li class="guest-only"><a href="register.html"><i class="fa-solid fa-user-plus"></i> Register</a></li>
+                <li class="auth-only"><a href="profile.html"><i class="fa-solid fa-id-badge"></i> Profile</a></li>
+                <li class="auth-only role-admin"><a href="admin-dashboard.html"><i class="fa-solid fa-users-gear"></i> Manage Users</a></li>
+                <li class="auth-only role-teacher"><a href="teacher-dashboard.html"><i class="fa-solid fa-chalkboard-user"></i> My Classes</a></li>
+                <li class="auth-only"><a href="#" id="logoutLink"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <div class="notification-wrapper">
+                    <button type="button" class="icon-btn" id="notificationBtn" aria-label="View notifications" aria-expanded="false" aria-haspopup="true">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="notif-badge" id="notifBadge">0</span>
+                    </button>
+                    <div class="notification-panel" id="notificationPanel" role="menu" aria-label="Notifications">
+                        <div class="notification-header">
+                            <h4>Notifications</h4>
+                            <button type="button" id="markAllReadBtn">Mark all read</button>
+                        </div>
+                        <ul id="notificationList"></ul>
+                    </div>
+                </div>
+
+                <button type="button" class="icon-btn" id="darkModeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <button type="button" class="menu-icon" id="menuIcon" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard fade-in-page" id="main-content">
+
+        <div id="dashboardLoader" class="skeleton-loader">
+            <div class="skeleton-spinner"></div>
+            <p>Loading dashboard data...</p>
+        </div>
+
+        <div id="dashboardContent" style="display:none;">
+
+        <section class="dashboard-header">
+            <span class="role-badge">Student</span>
+            <h1>Student Dashboard</h1>
+            <p>Monitor student performance, academic progress, and analytics.</p>
+        </section>
+
+        <!-- Statistics Cards (populated dynamically via script.js) -->
+        <section class="stats-container">
+            <div class="card">
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+            <div class="card">
+                <h3>Average GPA</h3>
+                <p id="avgGpa">0</p>
+            </div>
+            <div class="card">
+                <h3>Attendance</h3>
+                <p>92%</p>
+            </div>
+            <div class="card">
+                <h3>Top Performers</h3>
+                <p id="topPerformers">0</p>
+            </div>
+        </section>
+
+        <!-- Interactive Charts (Chart.js) -->
+        <section class="charts-section">
+            <div class="chart-card">
+                <h3>Average GPA by Department</h3>
+                <canvas id="deptGpaChart" role="img" aria-label="Bar chart showing average GPA per department"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Performance Distribution</h3>
+                <canvas id="performanceChart" role="img" aria-label="Doughnut chart showing performance distribution"></canvas>
+            </div>
+        </section>
+
+        <!-- Recent Activity Widget -->
+        <section class="activity-section">
+            <h2>Recent Activity</h2>
+            <ul class="activity-list" id="activityList">
+                <!-- Populated dynamically via script.js -->
+            </ul>
+        </section>
+
+        <!-- Student Records -->
+        <section class="student-records">
+            <h2>Student Records</h2>
+
+            <!-- Search & Filter Bar -->
+            <div class="filter-bar">
+                <input type="text" id="searchInput" placeholder="Search by name or student ID..." aria-label="Search by name or student ID">
+
+                <select id="departmentFilter" aria-label="Filter by department">
+                    <option value="All">All Departments</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Software Engineering">Software Engineering</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Data Science">Data Science</option>
+                </select>
+
+                <select id="performanceFilter" aria-label="Filter by performance">
+                    <option value="All">All Performance</option>
+                    <option value="Excellent">Excellent</option>
+                    <option value="Good">Good</option>
+                    <option value="Average">Average</option>
+                </select>
+
+                <button type="button" id="advancedFilterToggle" class="advanced-filter-btn">
+                    <i class="fa-solid fa-sliders"></i> Advanced Filters
+                </button>
+            </div>
+
+            <!-- Advanced Filters Panel (collapsible) -->
+            <div class="advanced-filter-panel" id="advancedFilterPanel">
+                <div>
+                    <label for="minGpaFilter">Min GPA</label>
+                    <input type="number" id="minGpaFilter" placeholder="e.g. 3.0" step="0.1" min="0" max="4">
+                </div>
+                <div>
+                    <label for="maxGpaFilter">Max GPA</label>
+                    <input type="number" id="maxGpaFilter" placeholder="e.g. 4.0" step="0.1" min="0" max="4">
+                </div>
+                <div>
+                    <label for="semesterFilter">Semester</label>
+                    <select id="semesterFilter">
+                        <option value="All">All Semesters</option>
+                        <option value="1">1st</option>
+                        <option value="2">2nd</option>
+                        <option value="3">3rd</option>
+                        <option value="4">4th</option>
+                    </select>
+                </div>
+                <button type="button" id="resetFiltersBtn" class="reset-filters-btn">
+                    <i class="fa-solid fa-rotate-left"></i> Reset Filters
+                </button>
+            </div>
+
+            <!-- Sort, View & Export Controls -->
+            <div class="dashboard-controls">
+                <select id="sortSelect" aria-label="Sort student records">
+                    <option value="default">Sort by: Default</option>
+                    <option value="name-asc">Name (A-Z)</option>
+                    <option value="gpa-high">GPA (High to Low)</option>
+                    <option value="gpa-low">GPA (Low to High)</option>
+                </select>
+
+                <div class="view-toggle">
+                    <button type="button" id="tableViewBtn" class="active-view">
+                        <i class="fa-solid fa-table"></i> Table View
+                    </button>
+                    <button type="button" id="cardViewBtn">
+                        <i class="fa-solid fa-grip"></i> Card View
+                    </button>
+                </div>
+
+                <div class="export-controls">
+                    <button type="button" id="exportCsvBtn" aria-label="Export records as CSV">
+                        <i class="fa-solid fa-file-csv"></i> Export CSV
+                    </button>
+                    <button type="button" id="exportPdfBtn" aria-label="Export records as PDF">
+                        <i class="fa-solid fa-file-pdf"></i> Export PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Table View -->
+            <div id="tableWrapper" class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>GPA</th>
+                            <th>Performance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody">
+                        <!-- Rows populated dynamically via script.js -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Card View -->
+            <div id="performanceCardsGrid" class="performance-cards-grid" style="display:none;">
+                <!-- Cards populated dynamically via script.js -->
+            </div>
+
+            <p id="noResults" class="no-results" style="display:none;">No matching students found.</p>
+
+            <!-- Pagination -->
+            <div class="pagination" id="paginationControls">
+                <button type="button" id="prevPageBtn" aria-label="Previous page">
+                    <i class="fa-solid fa-chevron-left"></i> Prev
+                </button>
+                <span id="pageIndicator">Page 1 of 1</span>
+                <button type="button" id="nextPageBtn" aria-label="Next page">
+                    Next <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3>EduTrack</h3>
+                <p>Student Performance Analytics Portal</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p>Email: info@edutrack.com</p>
+                <p>Phone: +92 300 0000000</p>
+            </div>
+        </div>
+        <div class="copyright">© 2026 EduTrack. All Rights Reserved.</div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    <script src="assets/js/script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Admin Dashboard | Student Performance Analytics Portal</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/images/logo.jpg" alt="Student Performance Portal Logo" width="45" height="45">
+                </a>
+                <span class="brand-name">EduTrack</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="about.html"><i class="fa-solid fa-circle-info"></i> About</a></li>
+                <li><a href="dashboard.html" id="dashboardNavLink"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="report.html"><i class="fa-solid fa-file-lines"></i> Report</a></li>
+                <li><a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+                <li class="guest-only"><a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
+                <li class="guest-only"><a href="register.html"><i class="fa-solid fa-user-plus"></i> Register</a></li>
+                <li class="auth-only"><a href="profile.html"><i class="fa-solid fa-id-badge"></i> Profile</a></li>
+                <li class="auth-only role-admin"><a href="admin-dashboard.html"><i class="fa-solid fa-users-gear"></i> Manage Users</a></li>
+                <li class="auth-only role-teacher"><a href="teacher-dashboard.html"><i class="fa-solid fa-chalkboard-user"></i> My Classes</a></li>
+                <li class="auth-only"><a href="#" id="logoutLink"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <div class="notification-wrapper">
+                    <button type="button" class="icon-btn" id="notificationBtn" aria-label="View notifications" aria-expanded="false" aria-haspopup="true">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="notif-badge" id="notifBadge">0</span>
+                    </button>
+                    <div class="notification-panel" id="notificationPanel" role="menu" aria-label="Notifications">
+                        <div class="notification-header">
+                            <h4>Notifications</h4>
+                            <button type="button" id="markAllReadBtn">Mark all read</button>
+                        </div>
+                        <ul id="notificationList"></ul>
+                    </div>
+                </div>
+
+                <button type="button" class="icon-btn" id="darkModeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <button type="button" class="menu-icon" id="menuIcon" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard fade-in-page" id="main-content">
+
+        <div id="dashboardLoader" class="skeleton-loader">
+            <div class="skeleton-spinner"></div>
+            <p>Loading dashboard data...</p>
+        </div>
+
+        <div id="dashboardContent" style="display:none;">
+
+        <section class="dashboard-header">
+            <span class="role-badge">Administrator</span>
+            <h1>Admin Dashboard</h1>
+            <p>Manage users, monitor system-wide activity, and oversee platform data.</p>
+        </section>
+
+        <!-- Admin Statistics -->
+        <section class="stats-container">
+            <div class="card">
+                <h3>Total Users</h3>
+                <p id="totalUsers">0</p>
+            </div>
+            <div class="card">
+                <h3>Teachers</h3>
+                <p id="totalTeachers">0</p>
+            </div>
+            <div class="card">
+                <h3>Students</h3>
+                <p id="totalStudentsCount">0</p>
+            </div>
+            <div class="card">
+                <h3>System Reports</h3>
+                <p id="systemReports">0</p>
+            </div>
+        </section>
+
+        <!-- User Management Table -->
+        <section class="student-records">
+            <h2>Manage Users</h2>
+            <p class="section-subtitle">All registered accounts (stored locally in this browser).</p>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTableBody"></tbody>
+                </table>
+            </div>
+
+            <p id="noUsers" class="no-results" style="display:none;">No registered users yet.</p>
+        </section>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3>EduTrack</h3>
+                <p>Student Performance Analytics Portal</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p>Email: info@edutrack.com</p>
+                <p>Phone: +92 300 0000000</p>
+            </div>
+        </div>
+        <div class="copyright">© 2026 EduTrack. All Rights Reserved.</div>
+    </footer>
+
+    <script src="assets/js/script.js" defer></script>
+</body>
+</html>
